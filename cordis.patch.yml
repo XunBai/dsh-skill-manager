@@ -1,0 +1,26 @@
+# dsh-skill-manager —— 插件自带的挂载声明
+#
+# 安装方式（开发期，link 进桌面 profile）：
+#   cd ~/.dsh/profiles/desktop
+#   pnpm add "dsh-skill-manager@link:E:/DeepSeek-DSH/dsh-skill-manager"
+#   然后在 profile 的 package.json → dsh.profile.bundles 里加上 "dsh-skill-manager"
+#   重启 DSH，侧栏出现「技能」。
+- insert:
+    - id: skill-manager
+      name: dsh-skill-manager
+      config:
+        # 真身仓库：所有技能内容只存这里；启用位置只放指向它的链接
+        storeDir: ~/.dsh/skill-store
+        # 全局启用位置（DSH 扫描这里；里面应该只有链接）
+        userSkillsDir: ~/.dsh/skills
+        # 旧版停用区：只读扫描，面板里可「收进仓库」
+        disabledSkillsDir: ~/.dsh/skills-disabled
+        # 插件自己的账本：backups/（保存前备份）与 trash/（删除进回收站）
+        managerDir: ~/.dsh/skill-manager
+        # 额外的只读技能目录（比如自己收集的技能仓库）
+        # readonlySkillDirs:
+        #   - ~/Downloads/skills-pack
+        # 以后任何直接丢进全局/工作区技能目录的真实技能目录，自动搬进 skill-store 并补链接
+        autoAdopt: true
+        # 面板接口默认只接受本机回环请求；局域网访问 DSH 时才需要打开
+        allowRemote: false

@@ -1,0 +1,55 @@
+{
+  "name": "dsh-skill-manager",
+  "version": "0.4.0",
+  "description": "技能管理器：真身统一放在 ~/.dsh/skill-store，启用/停用在全局与各工作区建删目录链接（junction），不复制不搬移；工作区被删只丢链接，真身不动，另有镜像与检查/修复兜底。面板 + skill_manager 工具。",
+  "license": "MIT",
+  "type": "module",
+  "main": "src/host.js",
+  "exports": {
+    ".": "./src/host.js",
+    "./client": "./client/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "slots"
+      ],
+      "external": [
+        "react"
+      ]
+    }
+  },
+  "scripts": {
+    "test": "node test/skills.test.js"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "skills",
+    "skill-manager",
+    "junction"
+  ],
+  "files": [
+    "src",
+    "client",
+    "assets",
+    "docs",
+    "cordis.patch.yml",
+    "README.md",
+    "icon.svg"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/XunBai/dsh-skill-manager.git"
+  },
+  "homepage": "https://github.com/XunBai/dsh-skill-manager#readme",
+  "bugs": {
+    "url": "https://github.com/XunBai/dsh-skill-manager/issues"
+  }
+}
