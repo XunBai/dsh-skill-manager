@@ -51,5 +51,6 @@
   "homepage": "https://github.com/XunBai/dsh-skill-manager#readme",
   "bugs": {
     "url": "https://github.com/XunBai/dsh-skill-manager/issues"
-  }
+  },
+  "icon": "assets/icon-180.png"
 }
